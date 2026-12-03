@@ -20,10 +20,15 @@
       --surface: #141418;
       --surface-2: #1b1b20;
       --border: rgba(255,255,255,.08);
+      --border-2: rgba(255,255,255,.12);
       --text: #f5f5f7;
       --text-2: #a1a1aa;
+      --text-3: #71717a;
       --accent: #0076ff;
+      --accent-light: #3d9bff;
       --accent-glow: rgba(0,118,255,.2);
+      --green: #22c55e;
+      --green-glow: rgba(34,197,94,.15);
     }
     body {
       background: var(--bg);
@@ -31,15 +36,106 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent-light); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Hero */
+    /* ---- Animations ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: .6; }
+      50% { opacity: 1; }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+      50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px rgba(0,118,255,.1); }
+    }
+    .anim-fade-up { animation: fadeUp .7s ease-out both; }
+    .anim-fade-in { animation: fadeIn .8s ease-out both; }
+    .anim-slide-left { animation: slideInLeft .7s ease-out both; }
+    .anim-slide-right { animation: slideInRight .7s ease-out both; }
+    .anim-scale { animation: scaleIn .6s ease-out both; }
+    .d1 { animation-delay: .1s; }
+    .d2 { animation-delay: .2s; }
+    .d3 { animation-delay: .3s; }
+    .d4 { animation-delay: .4s; }
+    .d5 { animation-delay: .5s; }
+    .d6 { animation-delay: .6s; }
+    .d7 { animation-delay: .7s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+    }
+
+    /* ---- Scroll reveal ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease-out, transform .6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- Floating particles (hero bg) ---- */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .15;
+      animation: float 6s ease-in-out infinite;
+    }
+    .particle:nth-child(1) { left: 10%; top: 20%; animation-duration: 5s; animation-delay: 0s; width: 3px; height: 3px; }
+    .particle:nth-child(2) { left: 25%; top: 60%; animation-duration: 7s; animation-delay: 1s; width: 5px; height: 5px; }
+    .particle:nth-child(3) { left: 50%; top: 15%; animation-duration: 6s; animation-delay: .5s; }
+    .particle:nth-child(4) { left: 70%; top: 45%; animation-duration: 8s; animation-delay: 2s; width: 6px; height: 6px; }
+    .particle:nth-child(5) { left: 85%; top: 25%; animation-duration: 5.5s; animation-delay: 1.5s; width: 3px; height: 3px; }
+    .particle:nth-child(6) { left: 40%; top: 75%; animation-duration: 7s; animation-delay: .8s; }
+    .particle:nth-child(7) { left: 90%; top: 70%; animation-duration: 6.5s; animation-delay: 2.5s; width: 5px; height: 5px; }
+    .particle:nth-child(8) { left: 15%; top: 80%; animation-duration: 5s; animation-delay: 1.2s; width: 3px; height: 3px; }
+
+    /* ---- Hero ---- */
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 80px 24px 60px;
+      padding: 100px 24px 80px;
       text-align: center;
     }
     .hero::before {
@@ -49,90 +145,190 @@
       background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-glow), transparent);
       pointer-events: none;
     }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-2), transparent);
+    }
     .hero-inner {
       position: relative;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
-    .logo img { width: 48px; height: 48px; }
+    .logo img {
+      width: 52px;
+      height: 52px;
+      animation: float 4s ease-in-out infinite;
+    }
     .logo span {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
       letter-spacing: -.02em;
     }
     .badge {
-      display: inline-block;
-      padding: 4px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-2);
       background: var(--surface);
       font-size: 13px;
       color: var(--text-2);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
     }
     h1 {
-      font-size: clamp(36px, 5vw, 56px);
+      font-size: clamp(38px, 5.5vw, 60px);
       font-weight: 800;
       letter-spacing: -.03em;
-      line-height: 1.1;
-      margin-bottom: 20px;
+      line-height: 1.08;
+      margin-bottom: 22px;
     }
     h1 em {
       font-style: normal;
-      background: linear-gradient(135deg, #0076ff, #00d4ff);
+      background: linear-gradient(135deg, #0076ff, #00d4ff, #0076ff);
+      background-size: 200% 200%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      animation: gradientShift 4s ease infinite;
     }
-    .hero p {
-      font-size: 18px;
+    .hero p.tagline {
+      font-size: 19px;
       color: var(--text-2);
-      max-width: 520px;
-      margin: 0 auto 36px;
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
     }
     .cta-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      border-radius: 12px;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 14px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       border: none;
-      transition: transform .15s, box-shadow .15s;
+      transition: transform .2s, box-shadow .2s;
     }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn:active { transform: translateY(0); }
     .btn-primary {
       background: var(--accent);
       color: #fff;
       box-shadow: 0 4px 24px var(--accent-glow);
+      animation: glow 3s ease-in-out infinite;
     }
-    .btn-primary:hover { box-shadow: 0 8px 32px var(--accent-glow); }
+    .btn-primary:hover { box-shadow: 0 8px 40px rgba(0,118,255,.35); }
     .btn-secondary {
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-2);
     }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.2); }
     .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Features */
+    /* ---- Demo mockup ---- */
+    .demo {
+      max-width: 820px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+    }
+    .demo-window {
+      border: 1px solid var(--border-2);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 32px 80px rgba(0,0,0,.4);
+    }
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .demo-dot:nth-child(1) { background: #ff5f57; }
+    .demo-dot:nth-child(2) { background: #febc2e; }
+    .demo-dot:nth-child(3) { background: #28c840; }
+    .demo-bar span { margin-left: auto; font-size: 12px; color: var(--text-3); }
+    .demo-body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      min-height: 240px;
+    }
+    .demo-sheet {
+      padding: 16px;
+      border-right: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .demo-sheet table { width: 100%; border-collapse: collapse; }
+    .demo-sheet th { text-align: left; padding: 6px 10px; color: var(--text-3); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--border); }
+    .demo-sheet td { padding: 6px 10px; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .demo-sheet .highlight { background: rgba(0,118,255,.08); border-radius: 4px; }
+    .demo-pane {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .demo-pane-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .demo-chat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .demo-response {
+      background: rgba(0,118,255,.06);
+      border: 1px solid rgba(0,118,255,.15);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .demo-response strong { color: var(--accent-light); }
+    @media (max-width: 640px) {
+      .demo-body { grid-template-columns: 1fr; }
+      .demo-sheet { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* ---- Features ---- */
     .features {
       max-width: 960px;
       margin: 0 auto;
-      padding: 60px 24px 80px;
+      padding: 80px 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
@@ -142,33 +338,83 @@
       border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
+      transition: border-color .3s, transform .3s;
     }
+    .feature:hover { border-color: var(--border-2); transform: translateY(-4px); }
     .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: var(--accent-glow);
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .feature-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .feature h3 { font-size: 17px; margin-bottom: 8px; }
-    .feature p { font-size: 14px; color: var(--text-2); }
+    .feature-icon svg { width: 24px; height: 24px; stroke: var(--accent-light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .feature h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+    .feature p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
 
-    /* How to install */
+    /* ---- Install section ---- */
     .install {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 0 24px 80px;
     }
-    .install h2 {
-      font-size: 32px;
+    .install > h2 {
+      font-size: 36px;
       font-weight: 800;
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 12px;
       letter-spacing: -.02em;
     }
+    .install > p.subtitle {
+      text-align: center;
+      color: var(--text-2);
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    /* OS tabs */
+    .os-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .os-tab {
+      flex: 1;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-2);
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .os-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .os-tab:not(.active):hover { color: var(--text); }
+    .os-tab svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .os-content { display: none; }
+    .os-content.active { display: block; animation: fadeUp .4s ease-out; }
+
+    /* Steps */
     .steps {
       display: grid;
       gap: 16px;
@@ -178,16 +424,18 @@
       counter-increment: step;
       display: flex;
       gap: 20px;
-      padding: 24px;
-      border-radius: 14px;
+      padding: 24px 28px;
+      border-radius: 16px;
       border: 1px solid var(--border);
       background: var(--surface);
+      transition: border-color .3s;
     }
+    .step:hover { border-color: var(--border-2); }
     .step-num {
       flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: var(--accent);
       color: #fff;
       font-weight: 800;
@@ -196,45 +444,87 @@
       place-items: center;
     }
     .step-num::after { content: counter(step); }
-    .step h3 { font-size: 16px; margin-bottom: 4px; }
-    .step p { font-size: 14px; color: var(--text-2); }
+    .step-body { flex: 1; }
+    .step h3 { font-size: 17px; margin-bottom: 6px; font-weight: 700; }
+    .step p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+    .step p + p { margin-top: 8px; }
     .step code {
       display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 13px;
+      border: 1px solid var(--border-2);
+      font-size: 12px;
+      font-family: "SF Mono", "Cascadia Code", "Fira Code", Menlo, monospace;
+      color: var(--accent-light);
+      word-break: break-all;
+      user-select: all;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .step code:hover { border-color: var(--accent); }
+    .step .kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-2);
+      font-size: 12px;
       font-family: "SF Mono", Menlo, monospace;
       color: var(--text);
-      word-break: break-all;
+      font-weight: 600;
     }
+    .step .arrow { color: var(--text-3); margin: 0 2px; }
+    .step .path-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 4px;
+    }
+    .step .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--green-glow);
+      border: 1px solid rgba(34,197,94,.2);
+      font-size: 13px;
+      color: #86efac;
+    }
+    .step .tip svg { flex-shrink: 0; width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; margin-top: 2px; }
 
-    /* Footer */
+    /* ---- Footer ---- */
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 24px;
+      padding: 36px 24px;
       text-align: center;
       font-size: 13px;
-      color: var(--text-2);
+      color: var(--text-3);
     }
-    footer a { color: var(--text-2); }
+    footer a { color: var(--text-3); }
     footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
 
+  <!-- ===== HERO ===== -->
   <section class="hero">
+    <div class="particles">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
     <div class="hero-inner">
-      <div class="logo">
+      <div class="logo anim-fade-up">
         <img src="/brand/icon-128-v3.png" alt="Vizora AI" />
         <span>Vizora AI</span>
       </div>
-      <div class="badge">Excel Add-in &middot; Powered by AI</div>
-      <h1>Your <em>AI data analyst</em>,<br>right inside Excel</h1>
-      <p>Select your data, ask a question in plain English, and get instant analysis, charts, and insights &mdash; without leaving your spreadsheet.</p>
-      <div class="cta-row">
+      <div class="badge anim-fade-up d1"><span class="badge-dot"></span> Excel Add-in &middot; Powered by AI</div>
+      <h1 class="anim-fade-up d2">Your <em>AI data analyst</em>,<br>right inside Excel</h1>
+      <p class="tagline anim-fade-up d3">Select your data, ask a question in plain English, and get instant analysis, charts, and insights &mdash; without leaving your spreadsheet.</p>
+      <div class="cta-row anim-fade-up d4">
         <a href="/download/manifest.xml" download="vizora-manifest.xml" class="btn btn-primary">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Add-in
@@ -245,55 +535,164 @@
         </a>
       </div>
     </div>
+
+    <!-- Demo mockup -->
+    <div class="demo anim-scale d5">
+      <div class="demo-window">
+        <div class="demo-bar">
+          <div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div>
+          <span>Microsoft Excel</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-sheet">
+            <table>
+              <tr><th>Region</th><th>Revenue</th><th>Growth</th></tr>
+              <tr class="highlight"><td>North</td><td>$1.2M</td><td>+12%</td></tr>
+              <tr class="highlight"><td>South</td><td>$890K</td><td>+8%</td></tr>
+              <tr class="highlight"><td>East</td><td>$1.5M</td><td>+15%</td></tr>
+              <tr class="highlight"><td>West</td><td>$2.1M</td><td>+22%</td></tr>
+              <tr><td>Central</td><td>$670K</td><td>+5%</td></tr>
+            </table>
+          </div>
+          <div class="demo-pane">
+            <div class="demo-pane-title">Vizora AI</div>
+            <div class="demo-chat">"Which region grew the fastest?"</div>
+            <div class="demo-response"><strong>West</strong> had the highest growth at <strong>+22%</strong>, generating <strong>$2.1M</strong> in revenue. It outpaced the next closest region (East, +15%) by 7 percentage points.</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- ===== FEATURES ===== -->
   <section class="features">
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
       </div>
       <h3>Ask in plain English</h3>
-      <p>No formulas to memorize. Just select your data and type a question like "What's the trend in Q4 revenue?"</p>
+      <p>No formulas to memorize. Just select your data and type a question like "What's the trend in Q4 revenue?" and get a clear answer.</p>
     </div>
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon">
         <svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
       </div>
       <h3>Instant analysis</h3>
       <p>Get aggregations, comparisons, derived metrics, and regional breakdowns computed on the fly from your live spreadsheet data.</p>
     </div>
-    <div class="feature">
+    <div class="feature reveal">
       <div class="feature-icon">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
       </div>
-      <h3>Works with your data</h3>
-      <p>Vizora reads directly from your Excel selection. Your data stays in your spreadsheet &mdash; nothing is stored on our servers.</p>
+      <h3>Your data stays yours</h3>
+      <p>Vizora reads directly from your Excel selection. Nothing is stored on our servers &mdash; your spreadsheet data never leaves your machine.</p>
     </div>
   </section>
 
+  <!-- ===== INSTALL ===== -->
   <section class="install" id="install">
-    <h2>Get started in 3 steps</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num"></div>
-        <div>
-          <h3>Download the manifest</h3>
-          <p>Click the <strong>Download Add-in</strong> button above to get <code>vizora-manifest.xml</code>. This small XML file tells Excel where to load Vizora from.</p>
+    <h2 class="reveal">Installation Guide</h2>
+    <p class="subtitle reveal">Choose your operating system for step-by-step instructions.</p>
+
+    <div class="os-tabs reveal">
+      <button class="os-tab active" data-os="windows">
+        <svg viewBox="0 0 24 24"><path d="M3 12.5l8.5-1.2V3.3L3 5v7.5zm0 .5l8.5 1.2v7.9L3 19.5V13zm9.5-2l8.5-1.2V2L12.5 4v7zm0 2.5v7L21 22V13.2l-8.5 1.3z"/></svg>
+        Windows
+      </button>
+      <button class="os-tab" data-os="mac">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Mac
+      </button>
+    </div>
+
+    <!-- WINDOWS STEPS -->
+    <div class="os-content active" id="os-windows">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Download the manifest file</h3>
+            <p>Click the <strong>Download Add-in</strong> button at the top of this page. A small file called <code>vizora-manifest.xml</code> will be saved to your Downloads folder.</p>
+            <div class="tip">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>This file just tells Excel where to load Vizora from. It's safe and tiny (under 3 KB).</span>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Open Excel and go to Add-ins</h3>
+            <p>Open any workbook in Excel, then click:</p>
+            <p><strong>Insert</strong> <span class="arrow">&rarr;</span> <strong>My Add-ins</strong> <span class="arrow">&rarr;</span> <strong>Upload My Add-in</strong></p>
+            <p>If you don't see "My Add-ins", look for <strong>Get Add-ins</strong> or the <strong>Add-ins</strong> button in the Home tab ribbon.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Upload the manifest</h3>
+            <p>In the Upload dialog, click <strong>Browse</strong> and navigate to your <strong>Downloads</strong> folder. Select <code>vizora-manifest.xml</code> and click <strong>Upload</strong>.</p>
+            <p>Vizora will appear in your Add-ins list immediately.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Start using Vizora</h3>
+            <p>Click <strong>Open Vizora</strong> in the Home ribbon tab. The Vizora panel will open on the right side of Excel.</p>
+            <p>Select some data, type a question in the chat box, and hit Enter. That's it!</p>
+          </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num"></div>
-        <div>
-          <h3>Sideload into Excel</h3>
-          <p>Open Excel. Go to <strong>Insert &rarr; My Add-ins &rarr; Upload My Add-in</strong>, then browse to the manifest file you just downloaded.</p>
-          <p style="margin-top:6px">On Mac: <strong>Insert &rarr; Add-ins</strong> (ribbon button) &rarr; <strong>Upload My Add-in</strong>.</p>
+    </div>
+
+    <!-- MAC STEPS -->
+    <div class="os-content" id="os-mac">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Download the manifest file</h3>
+            <p>Click the <strong>Download Add-in</strong> button at the top of this page. A file called <code>vizora-manifest.xml</code> will be saved to your Downloads folder.</p>
+          </div>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num"></div>
-        <div>
-          <h3>Start analyzing</h3>
-          <p>Click <strong>Open Vizora</strong> in the Home ribbon. Select some data, type a question, and let the AI do the rest.</p>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Open the Excel Add-ins folder</h3>
+            <p>Open <strong>Finder</strong>, then press <span class="kbd">Cmd</span> + <span class="kbd">Shift</span> + <span class="kbd">G</span> to open "Go to Folder". Paste this path and press Enter:</p>
+            <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/wef</code>
+            <span class="path-label">If the <strong>wef</strong> folder doesn't exist, go to the parent folder instead and create a new folder called <strong>wef</strong>:</span>
+            <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/</code>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Copy the manifest into the folder</h3>
+            <p>Open a <strong>second Finder window</strong> (<span class="kbd">Cmd</span> + <span class="kbd">N</span>), go to your <strong>Downloads</strong> folder, find <code>vizora-manifest.xml</code>, and copy it (<span class="kbd">Cmd</span> + <span class="kbd">C</span>).</p>
+            <p>Switch back to the <strong>wef</strong> folder window and paste (<span class="kbd">Cmd</span> + <span class="kbd">V</span>).</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Restart Excel</h3>
+            <p>Fully quit Excel by pressing <span class="kbd">Cmd</span> + <span class="kbd">Q</span> (don't just close the window). Then reopen Excel.</p>
+            <div class="tip">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>Excel reads the manifest folder at startup, so a full restart is needed for it to detect the new add-in.</span>
+            </div>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num"></div>
+          <div class="step-body">
+            <h3>Start using Vizora</h3>
+            <p>Click <strong>Add-ins</strong> in the Home ribbon tab. Vizora will appear under <strong>Developer Add-ins</strong> &mdash; click it to load the panel.</p>
+            <p>Select some data, type a question in the chat box, and hit Enter. That's it!</p>
+          </div>
         </div>
       </div>
     </div>
@@ -302,6 +701,38 @@
   <footer>
     <p>Built by Debasish Karan &middot; <a href="https://github.com/DebasishKaran-1/Vizora_AI" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
+
+  <script>
+    // OS tab switching
+    document.querySelectorAll('.os-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('os-' + tab.dataset.os).classList.add('active');
+        // re-trigger reveal for new content
+        document.querySelectorAll('.os-content.active .reveal:not(.visible)').forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+        });
+      });
+    });
+
+    // Scroll-triggered reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Auto-detect OS and select the right tab
+    if (navigator.platform.toLowerCase().includes('mac') || navigator.userAgent.includes('Mac')) {
+      document.querySelector('[data-os="mac"]').click();
+    }
+  </script>
 
 </body>
 </html>
