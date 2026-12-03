@@ -1,0 +1,13 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vizora-app-surface" x1="44" y1="18" x2="216" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102033"/>
+      <stop offset="1" stop-color="#05080E"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#vizora-app-surface)"/>
+  <rect x="16.5" y="16.5" width="223" height="223" rx="55.5" stroke="white" stroke-opacity="0.12"/>
+  <path d="M66 76C66 70.477 70.477 66 76 66H180C185.523 66 190 70.477 190 76V99H154V96H96V154H99V190H76C70.477 190 66 185.523 66 180V76Z" fill="#F4F8FF"/>
+  <path d="M158 106H198V180C198 185.523 193.523 190 188 190H106V150H158V106Z" fill="#0A84FF"/>
+  <path d="M100 171L171 100L199 128L128 199L100 171Z" fill="#77C3FF"/>
+</svg>

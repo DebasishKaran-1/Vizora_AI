@@ -1,0 +1,40 @@
+{
+  "name": "vizora-excel-addin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx tests/llmRouter.test.ts && tsx tests/analysisEngine.test.ts && tsx tests/genericAnalysis.test.ts && tsx tests/sixRegressionQuestions.test.ts && tsx tests/spreadsheetActionRouting.test.ts && tsx tests/deepReliabilityOverhaul.test.ts && tsx tests/comprehensiveOverhaul.test.ts && tsx tests/phase2Validation.test.ts && tsx tests/phase3Validation.test.ts && tsx tests/phase4Validation.test.ts && tsx tests/phase5Validation.test.ts && tsx tests/phase5bValidation.test.ts && tsx tests/derivedMetrics.test.ts && tsx tests/multiMetricRegional.test.ts",
+    "preview": "vite preview --port 3000 --strictPort",
+    "brand:icons": "node scripts/generate-brand-icons.mjs",
+    "certs:install": "office-addin-dev-certs install",
+    "setup:office": "office-addin-dev-certs install",
+    "validate:manifest": "office-addin-manifest validate manifest.xml",
+    "start": "office-addin-debugging start manifest.xml desktop",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "start:production": "tsx server.production.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "excel": "node scripts/run-excel-dev.mjs"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/busboy": "^1.5.4",
+    "@types/office-js": "^1.0.606",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "office-addin-debugging": "^6.1.2",
+    "office-addin-dev-certs": "^2.0.10",
+    "office-addin-manifest": "^2.1.6",
+    "sharp": "^0.35.3",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}
