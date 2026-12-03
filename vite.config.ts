@@ -631,18 +631,24 @@ function uploadSessionPlugin() {
   };
 }
 
-export default defineConfig(async () => ({
-  plugins: [react(), uploadSessionPlugin()],
-  build: {
-    outDir: "dist",
-    emptyOutDir: true,
-    rollupOptions: {
-      input: "src/taskpane/taskpane.html"
+export default defineConfig(async ({ command }) => {
+  const httpsOptions = command === "serve"
+    ? await getHttpsServerOptions().catch(() => undefined)
+    : undefined;
+
+  return {
+    plugins: [react(), uploadSessionPlugin()],
+    build: {
+      outDir: "dist",
+      emptyOutDir: true,
+      rollupOptions: {
+        input: "src/taskpane/taskpane.html"
+      }
+    },
+    server: {
+      https: httpsOptions,
+      port: 3000,
+      strictPort: true
     }
-  },
-  server: {
-    https: await getHttpsServerOptions(),
-    port: 3000,
-    strictPort: true
-  }
-}));
+  };
+});
