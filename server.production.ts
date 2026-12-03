@@ -310,12 +310,28 @@ const server = createServer((request, response) => {
       return;
     }
 
-    // Redirect root to taskpane
+    // Serve manifest download
+    if (pathname === "/download/manifest.xml") {
+      const manifestPath = resolve(import.meta.dirname, "manifest.xml");
+      if (existsSync(manifestPath)) {
+        const content = readFileSync(manifestPath);
+        response.statusCode = 200;
+        response.setHeader("Content-Type", "application/xml");
+        response.setHeader("Content-Disposition", 'attachment; filename="vizora-manifest.xml"');
+        response.end(content);
+        return;
+      }
+    }
+
+    // Landing page for browser visitors at root
     if (pathname === "/") {
-      response.statusCode = 302;
-      response.setHeader("Location", "/src/taskpane/taskpane.html");
-      response.end();
-      return;
+      const landingPath = resolve(import.meta.dirname, "landing.html");
+      if (existsSync(landingPath)) {
+        response.statusCode = 200;
+        response.setHeader("Content-Type", "text/html");
+        response.end(readFileSync(landingPath));
+        return;
+      }
     }
 
     // Serve static files from dist/
