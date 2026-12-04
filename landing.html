@@ -79,6 +79,32 @@
       0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
       50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px rgba(0,118,255,.1); }
     }
+    /* ---- Demo animations ---- */
+    @keyframes rowSlideIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes responseReveal {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { left: -60%; }
+      100% { left: 120%; }
+    }
+    @keyframes dataGlow {
+      0%, 100% { background: rgba(0,118,255,.06); }
+      50% { background: rgba(0,118,255,.16); }
+    }
+    @keyframes titleSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .anim-fade-up { animation: fadeUp .7s ease-out both; }
     .anim-fade-in { animation: fadeIn .8s ease-out both; }
     .anim-slide-left { animation: slideInLeft .7s ease-out both; }
@@ -163,30 +189,42 @@
     .logo {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
+      gap: 18px;
+      margin-bottom: 36px;
     }
-    .logo img {
-      width: 52px;
-      height: 52px;
-      animation: float 4s ease-in-out infinite;
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0,118,255,.12), rgba(0,212,255,.06));
+      border: 1px solid rgba(0,118,255,.25);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 32px rgba(0,118,255,.12), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .logo-icon img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
     }
     .logo span {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -.02em;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -.03em;
     }
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 16px;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid var(--border-2);
-      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(12px);
       font-size: 13px;
       color: var(--text-2);
-      margin-bottom: 28px;
+      margin-bottom: 32px;
+      letter-spacing: .01em;
     }
     .badge-dot {
       width: 7px;
@@ -322,6 +360,56 @@
     @media (max-width: 640px) {
       .demo-body { grid-template-columns: 1fr; }
       .demo-sheet { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* ---- Demo live animations ---- */
+    .demo-window { position: relative; overflow: hidden; }
+    .demo-window::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.03), transparent);
+      pointer-events: none;
+    }
+    .demo-window.animated::after { animation: shimmerSweep 2s ease-in-out .3s; }
+    .demo-window.animated .demo-sheet tr.highlight {
+      opacity: 0;
+      animation: rowSlideIn .4s ease-out forwards;
+    }
+    .demo-window.animated .demo-sheet tr.highlight:nth-child(2) { animation-delay: .3s; }
+    .demo-window.animated .demo-sheet tr.highlight:nth-child(3) { animation-delay: .5s; }
+    .demo-window.animated .demo-sheet tr.highlight:nth-child(4) { animation-delay: .7s; }
+    .demo-window.animated .demo-sheet tr.highlight:nth-child(5) { animation-delay: .9s; }
+    .demo-window.animated .demo-sheet tr:last-child {
+      opacity: 0;
+      animation: rowSlideIn .4s ease-out 1.1s forwards;
+    }
+    .demo-window.animated .demo-sheet tr.highlight td {
+      animation: dataGlow 1.5s ease-in-out 1.4s 2;
+    }
+    .demo-window.animated .demo-pane-title {
+      opacity: 0;
+      animation: titleSlide .4s ease-out .2s forwards;
+    }
+    .demo-window.animated .demo-chat {
+      opacity: 0;
+      animation: fadeUp .5s ease-out 1.5s forwards;
+    }
+    .demo-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent-light);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: cursorBlink .7s step-end infinite;
+    }
+    .demo-window.animated .demo-response {
+      opacity: 0;
+      animation: responseReveal .6s ease-out 2.4s forwards;
     }
 
     /* ---- Features ---- */
@@ -518,7 +606,9 @@
     </div>
     <div class="hero-inner">
       <div class="logo anim-fade-up">
-        <img src="/brand/icon-128-v3.png" alt="Vizora AI" />
+        <div class="logo-icon">
+          <img src="/brand/icon-128-v3.png" alt="Vizora AI" />
+        </div>
         <span>Vizora AI</span>
       </div>
       <div class="badge anim-fade-up d1"><span class="badge-dot"></span> Excel Add-in &middot; Powered by AI</div>
@@ -556,7 +646,7 @@
           </div>
           <div class="demo-pane">
             <div class="demo-pane-title">Vizora AI</div>
-            <div class="demo-chat">"Which region grew the fastest?"</div>
+            <div class="demo-chat">"Which region grew the fastest?"<span class="demo-cursor"></span></div>
             <div class="demo-response"><strong>West</strong> had the highest growth at <strong>+22%</strong>, generating <strong>$2.1M</strong> in revenue. It outpaced the next closest region (East, +15%) by 7 percentage points.</div>
           </div>
         </div>
@@ -727,6 +817,18 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Demo mockup animation on scroll
+    const demoObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+          demoObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const demoEl = document.querySelector('.demo-window');
+    if (demoEl) demoObs.observe(demoEl);
 
     // Auto-detect OS and select the right tab
     if (navigator.platform.toLowerCase().includes('mac') || navigator.userAgent.includes('Mac')) {
